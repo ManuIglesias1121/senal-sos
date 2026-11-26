@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de privacidad — Señal S.O.S</title>
+  <style>
+    :root { --fondo:#E6F6F8; --texto:#10272C; --suave:#55707A; --borde:#C5E3E9; --cian:#076B77; --rojo:#D6263B; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--texto); background:var(--fondo); line-height:1.6; }
+    header { background:var(--rojo); color:#fff; padding:20px; }
+    header p { margin:0; font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#FFD0D0; }
+    header h1 { margin:4px 0 0; font-size:24px; }
+    main { max-width:760px; margin:0 auto; padding:20px 20px 60px; }
+    h2 { font-size:19px; margin:32px 0 8px; color:var(--cian); }
+    table { border-collapse:collapse; width:100%; background:#fff; border:1px solid var(--borde); margin:8px 0; font-size:15px; }
+    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--borde); vertical-align:top; }
+    th { background:#F3FBFC; }
+    .nota { background:#fff; border-left:4px solid var(--rojo); padding:12px 14px; }
+    .fecha { color:var(--suave); font-size:14px; }
+  </style>
+</head>
+<body>
+<header>
+  <p>Señal S.O.S</p>
+  <h1>Política de privacidad</h1>
+</header>
+<main>
+  <p class="fecha">Vigente desde el [COMPLETAR fecha de publicación]. Versión 1.0.</p>
+
+  <p>Señal S.O.S es una app para avisar a tus personas de confianza cuando te sentís en peligro, con tu ubicación. Esta política explica qué datos usa, para qué, dónde se guardan y cómo borrarlos. La escribimos para que se entienda sin ser abogada.</p>
+
+  <p><strong>En pocas palabras:</strong> no necesitás cuenta; tus contactos quedan en tu teléfono; tu ubicación solo se usa durante una alerta; y podés borrar todo cuando quieras.</p>
+
+  <h2>1. Quién es responsable de tus datos</h2>
+  <table>
+    <tr><th>Responsable</th><td>[COMPLETAR nombre y apellido]</td></tr>
+    <tr><th>CUIT</th><td>[COMPLETAR]</td></tr>
+    <tr><th>Domicilio</th><td>[COMPLETAR]</td></tr>
+    <tr><th>Contacto</th><td>[COMPLETAR mail de contacto]</td></tr>
+    <tr><th>Registro AAIP</th><td>[COMPLETAR número de inscripción de la base de datos de Señal S.O.S]</td></tr>
+  </table>
+  <p>Marco legal: Ley 25.326 de Protección de Datos Personales (Argentina) y su Decreto Reglamentario 1558/2001.</p>
+
+  <h2>2. Qué datos usa la app y dónde quedan</h2>
+  <table>
+    <tr><th>Dato</th><th>Para qué</th><th>Dónde queda</th></tr>
+    <tr><td>Tu nombre</td><td>Que tus contactos sepan de quién es la alerta</td><td>En tu teléfono, y en el servidor mientras dure cada alerta que actives</td></tr>
+    <tr><td>Tu teléfono (opcional)</td><td>Que tus contactos puedan llamarte desde el link</td><td>Igual que el nombre</td></tr>
+    <tr><td>Tus contactos de confianza (nombre, teléfono y mensaje)</td><td>Saber a quién avisar y qué decirle</td><td><strong>Solo en tu teléfono</strong>. Nunca se suben al servidor.</td></tr>
+    <tr><td>Tu ubicación</td><td>Que tus contactos sepan dónde estás</td><td>En el servidor, <strong>solo durante una alerta</strong>, cada 10 segundos</td></tr>
+    <tr><td>Nivel de batería</td><td>Que tus contactos sepan si tu teléfono se puede apagar</td><td>Junto con cada ubicación</td></tr>
+    <tr><td>Movimiento del teléfono (acelerómetro)</td><td>Detectar si lo sacudís para activar la alerta</td><td>Se procesa en tu teléfono; no se guarda ni se envía</td></tr>
+  </table>
+  <p>No pedimos mail ni contraseña. Para comunicarse con el servidor, la app usa un identificador anónimo que no está ligado a tu identidad.</p>
+
+  <h2>3. Tu ubicación</h2>
+  <ul>
+    <li>La app usa tu ubicación <strong>solo cuando activás una alerta</strong>, y deja de usarla cuando la terminás.</li>
+    <li>Fuera de una alerta no accede a tu ubicación ni te sigue.</li>
+    <li>Durante la alerta sigue mandando tu ubicación aunque bloquees el teléfono, para que no se corte justo cuando más la necesitás.</li>
+    <li>Podés quitarle el permiso desde los ajustes del teléfono en cualquier momento. La alerta igual les llega a tus contactos, pero sin tu ubicación.</li>
+  </ul>
+
+  <h2>4. Quién ve tus datos</h2>
+  <ul>
+    <li><strong>Tus contactos:</strong> las personas a las que vos les mandás el mensaje de alerta ven tu nombre, tu ubicación, la hora y la batería en un link. El link tiene un código largo y aleatorio que nadie puede adivinar.</li>
+    <li>Cuando terminás la alerta, o a las 24 horas, el link deja de mostrar tu ubicación.</li>
+    <li><strong>No vendemos ni cedemos tus datos</strong> a nadie. No hay publicidad ni análisis de uso.</li>
+    <li>La app <strong>no avisa a la policía</strong> ni a otros organismos. Si alguien llama al 911, lo deciden tus contactos.</li>
+  </ul>
+
+  <h2>5. Proveedores</h2>
+  <table>
+    <tr><th>Proveedor</th><th>Qué hace</th><th>Dónde</th></tr>
+    <tr><td>Supabase Inc.</td><td>Guarda las alertas y las ubicaciones</td><td>[COMPLETAR región del servidor]</td></tr>
+    <tr><td>GitHub (Microsoft)</td><td>Publica la página que abren tus contactos</td><td>Estados Unidos</td></tr>
+    <tr><td>OpenStreetMap</td><td>Dibuja el mapa en la página de tus contactos</td><td>Unión Europea</td></tr>
+  </table>
+  <p>Algunos de estos proveedores están fuera de Argentina. La transferencia se hace con las garantías contractuales y técnicas que ofrecen, conforme a los artículos 11 y 12 de la Ley 25.326.</p>
+
+  <h2>6. Cuánto tiempo se guardan</h2>
+  <ul>
+    <li><strong>Alertas y ubicaciones en el servidor:</strong> se borran solas a los 30 días. Ese plazo existe para que puedas pedir el recorrido si necesitás hacer una denuncia.</li>
+    <li><strong>Datos en tu teléfono</strong> (nombre, contactos, historial): hasta que los borres o desinstales la app.</li>
+  </ul>
+
+  <h2>7. Cómo borrar tus datos</h2>
+  <p>En la app: <strong>Ajustes → Borrar todos mis datos</strong>. Se borran tu perfil, tus contactos y tu historial del teléfono, y todas tus alertas y ubicaciones del servidor.</p>
+  <p>También podés pedirlo por mail a [COMPLETAR mail de contacto].</p>
+
+  <h2>8. Tus derechos</h2>
+  <p>Podés pedir acceso, rectificación, actualización o supresión de tus datos (artículos 14 a 16 de la Ley 25.326). El acceso es gratuito cada seis meses, salvo interés legítimo. Respondemos en 10 días corridos los pedidos de acceso y en 5 días hábiles los de rectificación o supresión.</p>
+  <p>La Agencia de Acceso a la Información Pública (AAIP), órgano de control de la Ley 25.326, atiende las denuncias y reclamos de quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+
+  <h2>9. Menores de edad</h2>
+  <p>Señal S.O.S está pensada para personas de 18 años o más. No recopilamos a sabiendas datos de menores.</p>
+
+  <div class="nota">
+    <strong>Importante:</strong> Señal S.O.S no reemplaza a los servicios de emergencia. Si podés, llamá al 911. La app avisa a tus contactos, pero no puede garantizar que alguien responda.
+  </div>
+
+  <h2>10. Cambios</h2>
+  <p>Si cambiamos esta política, actualizamos la fecha de arriba y te avisamos en la app.</p>
+</main>
+</body>
+</html>

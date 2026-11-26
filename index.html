@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Solo el dominio, nunca el link con el token: OpenStreetMap exige saber de dónde viene el pedido. -->
+  <meta name="referrer" content="strict-origin">
+  <title>Señal S.O.S — Alerta</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+  <style>
+    :root { --rojo:#D6263B; --rojo-osc:#A51B2C; --fondo:#E6F6F8; --texto:#10272C; --suave:#55707A; --borde:#C5E3E9; --verde:#1E8E5A; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; height:100%; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color:var(--texto); background:var(--fondo); }
+    body { display:flex; flex-direction:column; }
+    header { background:var(--rojo); color:#fff; padding:14px 18px 12px; }
+    header h1 { margin:0; font-size:20px; letter-spacing:.5px; }
+    header p { margin:4px 0 0; font-size:15px; color:#FFE3E3; }
+    header.finalizada { background:#5b5357; }
+    #mapa { flex:1; min-height:280px; }
+    .panel { background:#fff; border-top:1px solid var(--borde); padding:14px 18px calc(14px + env(safe-area-inset-bottom)); }
+    .datos { display:grid; grid-template-columns: repeat(3, 1fr); gap:8px; margin-bottom:12px; }
+    .dato span { display:block; font-size:12px; color:var(--suave); }
+    .dato strong { font-size:16px; }
+    /* Llamarla a ella y llamar al 911: lo que hacen los contactos (ella no llama a nadie). */
+    .botones { display:grid; grid-template-columns: 1fr 1fr; gap:8px; }
+    .botones a { display:flex; align-items:center; justify-content:center; text-align:center; min-height:48px; border-radius:12px;
+                 font-weight:600; text-decoration:none; font-size:15px; border:1.5px solid var(--borde); color:var(--texto); background:#fff; }
+    .botones a.principal { background:var(--rojo); border-color:var(--rojo); color:#fff; }
+    .coords { font-size:13px; color:var(--suave); margin-top:10px; }
+    .coords a { color:var(--rojo-osc); }
+    .aviso { padding:40px 24px; text-align:center; font-size:17px; line-height:1.5; }
+    .vieja { color:#FFE08A; font-weight:700; }
+    header .marca { margin:0 0 2px; font-size:12px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#FFD0D0; }
+  </style>
+</head>
+<body>
+  <header id="cabecera">
+    <p class="marca">Señal S.O.S</p>
+    <h1 id="titulo">Señal S.O.S</h1>
+    <p id="subtitulo">Cargando alerta…</p>
+  </header>
+  <div id="mapa" hidden></div>
+  <div id="aviso" class="aviso" hidden></div>
+  <section class="panel" id="panel" hidden>
+    <div class="datos">
+      <div class="dato"><span>Inicio</span><strong id="d-inicio">—</strong></div>
+      <div class="dato"><span>Última posición</span><strong id="d-ultima">—</strong></div>
+      <div class="dato"><span>Batería</span><strong id="d-bateria">—</strong></div>
+    </div>
+    <div class="botones">
+      <a id="b-llamar" class="principal" href="#">Llamarla</a>
+      <a href="tel:911">Llamar al 911</a>
+    </div>
+    <div class="coords" id="coords"></div>
+  </section>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+          integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="config.js"></script>
+  <script>
+  (function () {
+    var CADA_MS = 10000;
+    var params = new URLSearchParams(location.search);
+    var token = params.get('t');
+    var demo = params.has('demo');
+    var cfg = window.SENAL_SOS || {};
+
+    var $ = function (id) { return document.getElementById(id); };
+    var mapa, marcador, circulo, recorrido, centrado = false;
+
+    function hora(iso) {
+      return new Date(iso).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
+    }
+    function hace(iso) {
+      var s = Math.max(0, Math.round((Date.now() - new Date(iso)) / 1000));
+      if (s < 60) return 'hace ' + s + ' s';
+      var m = Math.round(s / 60);
+      return m < 60 ? 'hace ' + m + ' min' : 'hace ' + Math.round(m / 60) + ' h';
+    }
+
+    function mostrarAviso(titulo, texto, finalizada) {
+      $('titulo').textContent = titulo;
+      $('subtitulo').textContent = '';
+      if (finalizada) $('cabecera').classList.add('finalizada');
+      $('mapa').hidden = true;
+      $('panel').hidden = true;
+      $('aviso').hidden = false;
+      $('aviso').textContent = texto;
+    }
+
+    function asegurarMapa() {
+      if (mapa) return;
+      $('mapa').hidden = false;
+      $('panel').hidden = false;
+      mapa = L.map('mapa', { zoomControl: true });
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(mapa);
+      recorrido = L.polyline([], { color: '#D6263B', weight: 4, opacity: .7 }).addTo(mapa);
+    }
+
+    function pintar(a) {
+      if (!a) {
+        mostrarAviso('Link no válido', 'No encontramos esta alerta. Revisá que el link esté completo.');
+        return false;
+      }
+      if (a.estado !== 'activa') {
+        mostrarAviso('Alerta finalizada', (a.nombre || 'La persona') + ' terminó la alerta. Ya no se comparte su ubicación.', true);
+        return false;
+      }
+
+      document.title = 'Señal S.O.S — Alerta de ' + a.nombre;
+      $('titulo').textContent = 'Alerta de ' + a.nombre;
+      $('d-inicio').textContent = hora(a.inicio);
+      if (a.telefono) {
+        $('b-llamar').textContent = 'Llamar a ' + a.nombre;
+        $('b-llamar').href = 'tel:' + a.telefono.replace(/[^\d+]/g, '');
+      } else {
+        $('b-llamar').style.display = 'none';
+        $('panel').querySelector('.botones').style.gridTemplateColumns = '1fr';
+      }
+
+      var pos = a.posiciones || [];
+      asegurarMapa();
+      if (!pos.length) {
+        $('subtitulo').textContent = 'Esperando la primera ubicación…';
+        if (!centrado) mapa.setView([-38.4, -63.6], 4);
+        return true;
+      }
+
+      var u = pos[pos.length - 1];
+      var latlng = [u.lat, u.lng];
+      var vieja = Date.now() - new Date(u.hora) > 2 * 60 * 1000;
+      $('subtitulo').innerHTML = vieja
+        ? '<span class="vieja">Sin señal desde las ' + hora(u.hora) + '</span> · última ubicación conocida'
+        : 'Ubicación en vivo · se actualiza sola';
+      $('d-ultima').textContent = hace(u.hora);
+      $('d-bateria').textContent = u.bateria != null ? u.bateria + '%' : '—';
+
+      recorrido.setLatLngs(pos.map(function (p) { return [p.lat, p.lng]; }));
+      if (!marcador) {
+        marcador = L.circleMarker(latlng, { radius: 10, color: '#fff', weight: 3, fillColor: '#D6263B', fillOpacity: 1 }).addTo(mapa);
+        circulo = L.circle(latlng, { radius: u.precision || 0, color: '#D6263B', weight: 1, fillOpacity: .1 }).addTo(mapa);
+      } else {
+        marcador.setLatLng(latlng);
+        circulo.setLatLng(latlng).setRadius(u.precision || 0);
+      }
+      if (!centrado) { mapa.setView(latlng, 16); centrado = true; }
+
+      var c = u.lat.toFixed(6) + ',' + u.lng.toFixed(6);
+      $('coords').innerHTML = 'Coordenadas: ' + c +
+        (u.precision ? ' (±' + Math.round(u.precision) + ' m)' : '') +
+        ' · <a href="https://www.google.com/maps/dir/?api=1&destination=' + c + '" target="_blank" rel="noopener">Cómo llegar</a>';
+      return true;
+    }
+
+    function pedir() {
+      if (demo) return Promise.resolve(datosDemo());
+      return fetch(cfg.supabaseUrl.replace(/\/$/, '') + '/rest/v1/rpc/ver_alerta', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          // Las claves "sb_publishable_" no son JWT: van solo en apikey.
+          apikey: cfg.supabaseAnonKey
+        },
+        body: JSON.stringify({ p_token: token })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      });
+    }
+
+    function ciclo() {
+      pedir().then(function (a) {
+        if (pintar(a)) setTimeout(ciclo, CADA_MS);
+      }).catch(function () {
+        $('subtitulo').textContent = 'Problema de conexión, reintentando…';
+        setTimeout(ciclo, CADA_MS);
+      });
+    }
+
+    // Recorrido de ejemplo por el centro de Bariloche, para ver la página sin servidor.
+    var inicioDemo = Date.now() - 6 * 60 * 1000;
+    function datosDemo() {
+      var base = [-41.1335, -71.3103], pos = [];
+      var n = Math.min(40, Math.floor((Date.now() - inicioDemo) / CADA_MS));
+      for (var i = 0; i < n; i++) {
+        pos.push({ lat: base[0] - i * 0.00018, lng: base[1] + i * 0.00031, precision: 8 + (i % 4),
+                   bateria: 64 - Math.floor(i / 6), hora: new Date(inicioDemo + i * CADA_MS).toISOString() });
+      }
+      pos[pos.length - 1].hora = new Date().toISOString();
+      return { nombre: 'Sofía', telefono: '+54 9 294 455-1234', estado: 'activa', nivel: 'rojo',
+               inicio: new Date(inicioDemo).toISOString(), posiciones: pos };
+    }
+
+    if (!demo && !token) {
+      // Sin código de alerta: alguien entró a la dirección directamente.
+      $('titulo').textContent = 'Señal S.O.S';
+      $('subtitulo').textContent = 'App de alerta para avisar a tus personas de confianza';
+      $('aviso').hidden = false;
+      $('aviso').innerHTML =
+        'Esta página muestra la ubicación de una persona durante una alerta de Señal S.O.S.<br><br>' +
+        'Si recibiste un mensaje de alerta, abrí el link completo que te llegó.<br><br>' +
+        '<a href="privacidad.html" style="color:#076B77">Política de privacidad</a>';
+      return;
+    }
+    if (!demo && (!cfg.supabaseUrl || !cfg.supabaseAnonKey)) {
+      mostrarAviso('Link no válido', 'La página no está configurada.');
+      return;
+    }
+    ciclo();
+  })();
+  </script>
+</body>
+</html>
