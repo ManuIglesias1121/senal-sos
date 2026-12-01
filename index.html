@@ -204,7 +204,12 @@
       $('aviso').innerHTML =
         'Esta página muestra la ubicación de una persona durante una alerta de Señal S.O.S.<br><br>' +
         'Si recibiste un mensaje de alerta, abrí el link completo que te llegó.<br><br>' +
-        '<a href="privacidad.html" style="color:#076B77">Política de privacidad</a>';
+        '<a href="baja.html#arrepentimiento" style="color:#076B77;font-weight:700">Botón de arrepentimiento</a> · ' +
+        '<a href="baja.html#baja" style="color:#076B77;font-weight:700">Botón de baja</a><br><br>' +
+        '<a href="privacidad.html" style="color:#076B77">Política de privacidad</a> · ' +
+        '<a href="terminos.html" style="color:#076B77">Términos de uso</a> · ' +
+        '<a href="seguridad.html" style="color:#076B77">Seguridad</a><br><br>' +
+        'Contacto: senal.sos.app@gmail.com';
       return;
     }
     if (!demo && (!cfg.supabaseUrl || !cfg.supabaseAnonKey)) {

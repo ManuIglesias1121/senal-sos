@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Política de seguridad — Señal S.O.S</title>
+  <style>
+    :root { --fondo:#E6F6F8; --texto:#10272C; --suave:#55707A; --borde:#C5E3E9; --cian:#076B77; --rojo:#D6263B; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--texto); background:var(--fondo); line-height:1.6; }
+    header { background:var(--rojo); color:#fff; padding:20px; }
+    header p { margin:0; font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#FFD0D0; }
+    header h1 { margin:4px 0 0; font-size:24px; }
+    main { max-width:760px; margin:0 auto; padding:20px 20px 60px; }
+    h2 { font-size:19px; margin:32px 0 8px; color:var(--cian); }
+    .fecha { color:var(--suave); font-size:14px; }
+    nav { font-size:14px; color:var(--suave); }
+    a { color:var(--cian); }
+  </style>
+</head>
+<body>
+<header>
+  <p>Señal S.O.S</p>
+  <h1>Política de seguridad</h1>
+</header>
+<main>
+  <p class="fecha">Versión 1.0, vigente desde el 1 de diciembre de 2026.</p>
+  <nav>Ver también: <a href="privacidad.html">Política de privacidad</a> · <a href="terminos.html">Términos de uso</a></nav>
+
+  <p>Señal S.O.S maneja datos delicados: dónde está una persona que se siente en peligro. Esta página cuenta cómo los protegemos, conforme al artículo 9 de la Ley 25.326, que obliga a tomar las medidas técnicas y organizativas necesarias para garantizar la seguridad y la confidencialidad de los datos.</p>
+
+  <h2>1. Guardar lo mínimo</h2>
+  <ul>
+    <li>No hay cuentas: no pedimos mail, contraseña, documento ni número de teléfono para usar la app.</li>
+    <li>Los contactos de confianza no salen del teléfono.</li>
+    <li>La ubicación se manda solo durante una alerta o, si te sumaste, al Plan Familiar.</li>
+    <li>Todo se borra solo: las alertas a los 30 días, el recorrido familiar a los 7 días y los avisos familiares a los 30 días.</li>
+    <li>La app no tiene publicidad, analíticas ni herramientas de seguimiento de terceros.</li>
+  </ul>
+
+  <h2>2. Cifrado</h2>
+  <ul>
+    <li>Toda comunicación entre la app, la página de seguimiento y el servidor viaja cifrada con HTTPS (TLS).</li>
+    <li>El proveedor del servidor (Supabase) guarda los datos cifrados en reposo.</li>
+    <li>En el teléfono, los datos quedan protegidos por el bloqueo de pantalla y el cifrado del sistema operativo.</li>
+  </ul>
+
+  <h2>3. Quién puede ver qué</h2>
+  <ul>
+    <li>Cada teléfono se identifica con un código anónimo al azar. Las reglas del servidor (seguridad a nivel de fila) hacen que cada persona solo pueda leer y modificar sus propios datos y, en el Plan Familiar, los de su propia familia.</li>
+    <li>Todo lo que se escribe en el Plan Familiar pasa por funciones del servidor que controlan que la persona pertenezca a la familia y que el plan esté vigente.</li>
+    <li>El link de seguimiento de una alerta usa un código aleatorio de 48 caracteres, imposible de adivinar, y deja de mostrar la ubicación cuando termina la alerta o a las 24 horas.</li>
+    <li>La app solo tiene la clave pública del servidor, que no permite saltear esas reglas. Las claves de administración no están en la app ni en la página.</li>
+    <li>El acceso de administración al servidor está protegido con contraseña y verificación en dos pasos, y lo usa solo el responsable.</li>
+  </ul>
+
+  <h2>4. Protección contra el seguimiento no consentido</h2>
+  <ul>
+    <li>Nadie puede ver la ubicación de otra persona sin que esa persona instale la app y se sume a la familia con un código, desde su propio teléfono.</li>
+    <li>En Android, mientras se comparte la ubicación con la familia hay una notificación fija y visible que lo avisa.</li>
+    <li>Cada integrante puede pausar su ubicación o salir de la familia cuando quiera, y al salir se borran su ubicación, su recorrido, sus viajes y sus avisos.</li>
+    <li>La notificación de la alerta S.O.S, en cambio, es discreta a propósito, para que quien agarre el teléfono no se dé cuenta de que hay una alerta en curso.</li>
+  </ul>
+
+  <h2>5. Incidentes de seguridad</h2>
+  <p>Si detectamos un acceso indebido, una pérdida o una filtración de datos:</p>
+  <ol>
+    <li>lo contenemos lo antes posible (cambio de claves, bloqueo del acceso, corrección del error);</li>
+    <li>evaluamos qué datos y qué personas se vieron afectadas;</li>
+    <li>avisamos a las personas afectadas por la app y, si corresponde, a la Agencia de Acceso a la Información Pública (AAIP), sin demoras indebidas y con lo que sepamos en ese momento;</li>
+    <li>dejamos registro de lo ocurrido y de las medidas tomadas.</li>
+  </ol>
+
+  <h2>6. Avisanos si encontrás un problema</h2>
+  <p>Si encontrás una falla de seguridad, escribinos a senal.sos.app@gmail.com antes de hacerla pública, así la corregimos. No intentes acceder a datos de otras personas para probarla.</p>
+
+  <h2>7. Contacto</h2>
+  <p>senal.sos.app@gmail.com</p>
+</main>
+</body>
+</html>

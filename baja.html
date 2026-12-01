@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Botón de arrepentimiento y Botón de baja — Señal S.O.S</title>
+  <style>
+    :root { --fondo:#E6F6F8; --texto:#10272C; --suave:#55707A; --borde:#C5E3E9; --cian:#076B77; --rojo:#D6263B; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--texto); background:var(--fondo); line-height:1.6; }
+    header { background:var(--rojo); color:#fff; padding:20px; }
+    header p { margin:0; font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#FFD0D0; }
+    header h1 { margin:4px 0 0; font-size:24px; }
+    main { max-width:760px; margin:0 auto; padding:20px 20px 60px; }
+    h2 { font-size:19px; margin:32px 0 8px; color:var(--cian); }
+    .boton { display:block; background:var(--cian); color:#fff; text-decoration:none; font-weight:700; text-align:center; padding:14px; border-radius:10px; margin:10px 0; }
+    .boton.claro { background:#fff; color:var(--cian); border:2px solid var(--cian); }
+    .caja { background:#fff; border:1px solid var(--borde); border-radius:10px; padding:4px 16px 12px; margin:12px 0; }
+    .fecha { color:var(--suave); font-size:14px; }
+    a { color:var(--cian); }
+  </style>
+</head>
+<body>
+<header>
+  <p>Señal S.O.S · Plan Familiar</p>
+  <h1>Botón de arrepentimiento y Botón de baja</h1>
+</header>
+<main>
+  <p>La alerta S.O.S es gratis y no se contrata. Esta página es para el <strong>Plan Familiar</strong>, que es una suscripción mensual que se paga por Google Play o el App Store. No hace falta registrarse ni hacer ningún otro trámite.</p>
+
+  <div class="caja" id="arrepentimiento">
+    <h2>Botón de arrepentimiento</h2>
+    <p>Si te suscribiste hace <strong>10 días corridos o menos</strong>, podés arrepentirte sin dar motivo y sin costo, y se te devuelve lo que pagaste (artículo 34 de la Ley 24.240 y artículo 1110 del Código Civil y Comercial).</p>
+    <a class="boton" href="mailto:senal.sos.app@gmail.com?subject=Arrepentimiento%20Plan%20Familiar&body=Quiero%20arrepentirme%20de%20la%20suscripci%C3%B3n%20al%20Plan%20Familiar.%0ANombre%20de%20la%20familia%3A%20%0AC%C3%B3digo%20de%20invitaci%C3%B3n%20(opcional)%3A%20%0ATienda%20(Google%20Play%20o%20App%20Store)%3A%20">Me arrepiento de la compra</a>
+    <p>Te respondemos por mail con el número de tu pedido y gestionamos el reintegro. También podés pedirlo directamente a la tienda:</p>
+    <a class="boton claro" href="https://play.google.com/store/account/orderhistory">Pedir reintegro en Google Play</a>
+    <a class="boton claro" href="https://reportaproblem.apple.com/">Pedir reintegro en el App Store</a>
+  </div>
+
+  <div class="caja" id="baja">
+    <h2>Botón de baja</h2>
+    <p>Podés dar de baja el Plan Familiar cuando quieras, por el mismo medio por el que te suscribiste (artículo 10 ter de la Ley 24.240). La baja corta las renovaciones siguientes; el mes que ya pagaste sigue activo hasta que termine. La alerta S.O.S sigue funcionando gratis.</p>
+    <a class="boton" href="https://play.google.com/store/account/subscriptions">Dar de baja en Google Play</a>
+    <a class="boton" href="https://apps.apple.com/account/subscriptions">Dar de baja en el App Store</a>
+    <a class="boton claro" href="mailto:senal.sos.app@gmail.com?subject=Baja%20Plan%20Familiar&body=Quiero%20dar%20de%20baja%20el%20Plan%20Familiar.%0ANombre%20de%20la%20familia%3A%20%0ATienda%20(Google%20Play%20o%20App%20Store)%3A%20">Pedir la baja por mail</a>
+    <p>Si la pedís por mail, te respondemos con el número de tu pedido.</p>
+  </div>
+
+  <p class="fecha">Ver también: <a href="terminos.html">Términos de uso</a> · <a href="privacidad.html">Política de privacidad</a>. Contacto: senal.sos.app@gmail.com</p>
+</main>
+</body>
+</html>
