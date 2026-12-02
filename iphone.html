@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Señal S.O.S en iPhone: avisos automáticos — Señal S.O.S</title>
+  <style>
+    :root { --fondo:#E6F6F8; --texto:#10272C; --suave:#55707A; --borde:#C5E3E9; --cian:#076B77; --rojo:#D6263B; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--texto); background:var(--fondo); line-height:1.6; }
+    header { background:var(--rojo); color:#fff; padding:20px; }
+    header p { margin:0; font-size:13px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:#FFD0D0; }
+    header h1 { margin:4px 0 0; font-size:24px; }
+    main { max-width:760px; margin:0 auto; padding:20px 20px 60px; }
+    h2 { font-size:19px; margin:32px 0 8px; color:var(--cian); }
+    .boton { display:block; background:var(--cian); color:#fff; text-decoration:none; font-weight:700; text-align:center; padding:14px; border-radius:10px; margin:10px 0; }
+    .boton.apagado { background:#B9C9CD; pointer-events:none; }
+    .caja { background:#fff; border:1px solid var(--borde); border-radius:10px; padding:4px 16px 12px; margin:12px 0; }
+    .aviso { background:#FFF6E0; border:1px solid #F0C36A; border-radius:10px; padding:10px 16px; margin:12px 0; }
+    ol li, ul li { margin:6px 0; }
+    .ruta { font-weight:700; }
+    details { margin:8px 0; }
+    summary { cursor:pointer; font-weight:700; color:var(--cian); }
+    a { color:var(--cian); }
+  </style>
+</head>
+<body>
+<header>
+  <p>Señal S.O.S · iPhone</p>
+  <h1>Cómo pedir ayuda sin abrir la app</h1>
+</header>
+<main>
+  <p>En iPhone, Apple no deja que ninguna app mande SMS sola ni que funcione con la app cerrada. Por eso en iPhone tenés <strong>tres formas</strong> de avisar, y te recomendamos dejar listas las tres. Lleva unos 10 minutos.</p>
+
+  <div class="caja">
+    <h2>1. Con la app Señal S.O.S abierta</h2>
+    <p>Mantené apretado el botón rojo 2 segundos. Se abre Mensajes con el aviso y el <strong>link de tu ubicación en vivo</strong> para cada contacto: tocá Enviar. Es la forma más completa, porque tus contactos te ven moverte.</p>
+  </div>
+
+  <div class="caja">
+    <h2>2. Con 3 golpecitos en la espalda del iPhone</h2>
+    <p>Le das 3 golpecitos firmes a la parte de atrás del iPhone y les llega <strong>solo</strong> un SMS a tus contactos con un link al mapa de dónde estás. Después se abre Señal S.O.S para que actives la alerta en vivo si podés.</p>
+
+    <p><strong>Paso A. Instalá el atajo "Señal SOS"</strong></p>
+    <a class="boton apagado" id="instalar" href="#">Instalar el atajo (muy pronto)</a>
+    <ol>
+      <li>Tocá el botón de arriba desde tu iPhone. Se abre la app <strong>Atajos</strong> (si no la tenés, bajala gratis de la App Store).</li>
+      <li>Tocá <strong>"Agregar atajo"</strong>.</li>
+      <li>Te pregunta a quién avisar: elegí tus <strong>contactos de confianza</strong>.</li>
+    </ol>
+
+    <p><strong>Paso B. Asignale los 3 golpecitos</strong></p>
+    <ol>
+      <li>Abrí <span class="ruta">Ajustes → Accesibilidad → Tocar</span>.</li>
+      <li>Deslizá hasta abajo de todo y tocá <span class="ruta">Tocar atrás</span>.</li>
+      <li>Tocá <span class="ruta">Triple toque</span> y elegí <strong>Señal SOS</strong> (está en la sección Atajos).</li>
+    </ol>
+
+    <p><strong>Paso C. Probalo</strong></p>
+    <ol>
+      <li>Avisales a tus contactos que les va a llegar una prueba.</li>
+      <li>Con el iPhone desbloqueado, dale 3 golpecitos firmes atrás, cerca de la cámara.</li>
+      <li>La primera vez el iPhone te pide permiso para usar tu ubicación y mandar mensajes: tocá <strong>Permitir siempre</strong>.</li>
+      <li>Probalo también con la pantalla apagada.</li>
+    </ol>
+
+    <div class="aviso">El SMS de este atajo lleva tu ubicación <strong>del momento</strong>, no se actualiza sola. Si después podés, abrí Señal S.O.S y activá la alerta para que te vean en vivo.</div>
+
+    <details>
+      <summary>¿Preferís armar el atajo a mano?</summary>
+      <ol>
+        <li>Abrí <strong>Atajos</strong> y tocá <strong>+</strong>. Arriba, ponele de nombre <strong>Señal SOS</strong>.</li>
+        <li>Agregá la acción <strong>"Obtener ubicación actual"</strong>.</li>
+        <li>Agregá la acción <strong>"Enviar mensaje"</strong>. En el mensaje escribí <code>Señal S.O.S — Estoy en peligro. Mi ubicación: https://manuiglesias1121.github.io/senal-sos/u.html?lat=</code> y, pegado, agregá la variable <strong>Ubicación actual</strong>; tocala y elegí <strong>Latitud</strong>. Después escribí <code>&amp;lng=</code> y agregá de nuevo <strong>Ubicación actual</strong> eligiendo <strong>Longitud</strong>. Todo pegado, sin espacios.</li>
+        <li>En <strong>Destinatarios</strong> elegí tus contactos de confianza.</li>
+        <li>Tocá la flechita de "Enviar mensaje" y <strong>apagá "Mostrar al ejecutar"</strong>: así sale solo, sin tocar Enviar.</li>
+        <li>Agregá la acción <strong>"Abrir app"</strong> y elegí <strong>Señal S.O.S</strong>.</li>
+        <li>Tocá <strong>Listo</strong> y seguí con el Paso B.</li>
+      </ol>
+    </details>
+  </div>
+
+  <div class="caja">
+    <h2>3. Con la Emergencia SOS del iPhone</h2>
+    <p>Es una función del propio iPhone: apretás <strong>5 veces rápido el botón lateral</strong> y el iPhone llama al 911 y, al terminar, les manda solo un SMS con tu ubicación a tus contactos de emergencia.</p>
+    <ol>
+      <li>Abrí <span class="ruta">Ajustes → Emergencia SOS</span> y activá la opción de llamar con <strong>5 pulsaciones</strong>.</li>
+      <li>Abrí la app <strong>Salud</strong> → tocá tu foto arriba a la derecha → <span class="ruta">Ficha médica → Editar</span>.</li>
+      <li>Bajá hasta <strong>Contactos de emergencia</strong> y agregá a tus contactos de confianza. Tocá <strong>OK</strong>.</li>
+    </ol>
+    <div class="aviso">Esta función llama de verdad al 911. No la pruebes completa: si la activás sin querer, cortá antes de que termine la cuenta regresiva.</div>
+  </div>
+
+  <h2>Importante</h2>
+  <p>Señal S.O.S no reemplaza a los servicios de emergencia. Si podés, llamá al 911. Los nombres de los menús pueden cambiar un poco según la versión de iOS.</p>
+  <p>¿Dudas? Escribinos a <a href="mailto:senal.sos.app@gmail.com">senal.sos.app@gmail.com</a>.</p>
+</main>
+</body>
+</html>
