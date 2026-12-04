@@ -30,69 +30,66 @@
   <h1>Cómo pedir ayuda sin abrir la app</h1>
 </header>
 <main>
-  <p>En iPhone, Apple no deja que ninguna app mande SMS sola ni que funcione con la app cerrada. Por eso en iPhone tenés <strong>tres formas</strong> de avisar, y te recomendamos dejar listas las tres. Lleva unos 10 minutos.</p>
+  <p>En iPhone, Apple no deja que una app mande SMS sola. Por eso Señal S.O.S usa un <strong>atajo</strong> del iPhone: con 3 golpecitos en la parte de atrás del teléfono les llega <strong>solo</strong> un SMS a tus contactos con el mapa de dónde estás. Sale desde tu número y con tu plan, sin costo extra. Lleva unos 5 minutos dejarlo listo.</p>
 
   <div class="caja">
-    <h2>1. Con la app Señal S.O.S abierta</h2>
-    <p>Mantené apretado el botón rojo 2 segundos. Se abre Mensajes con el aviso y el <strong>link de tu ubicación en vivo</strong> para cada contacto: tocá Enviar. Es la forma más completa, porque tus contactos te ven moverte.</p>
-  </div>
-
-  <div class="caja">
-    <h2>2. Con 3 golpecitos en la espalda del iPhone</h2>
-    <p>Le das 3 golpecitos firmes a la parte de atrás del iPhone y les llega <strong>solo</strong> un SMS a tus contactos con un link al mapa de dónde estás. Después se abre Señal S.O.S para que actives la alerta en vivo si podés.</p>
-
-    <p><strong>Paso A. Instalá el atajo "Señal SOS"</strong></p>
+    <h2>1. Instalá el atajo "Señal SOS"</h2>
     <a class="boton apagado" id="instalar" href="#">Instalar el atajo (muy pronto)</a>
     <ol>
       <li>Tocá el botón de arriba desde tu iPhone. Se abre la app <strong>Atajos</strong> (si no la tenés, bajala gratis de la App Store).</li>
       <li>Tocá <strong>"Agregar atajo"</strong>.</li>
       <li>Te pregunta a quién avisar: elegí tus <strong>contactos de confianza</strong>.</li>
     </ol>
-
-    <p><strong>Paso B. Asignale los 3 golpecitos</strong></p>
-    <ol>
-      <li>Abrí <span class="ruta">Ajustes → Accesibilidad → Tocar</span>.</li>
-      <li>Deslizá hasta abajo de todo y tocá <span class="ruta">Tocar atrás</span>.</li>
-      <li>Tocá <span class="ruta">Triple toque</span> y elegí <strong>Señal SOS</strong> (está en la sección Atajos).</li>
-    </ol>
-
-    <p><strong>Paso C. Probalo</strong></p>
-    <ol>
-      <li>Avisales a tus contactos que les va a llegar una prueba.</li>
-      <li>Con el iPhone desbloqueado, dale 3 golpecitos firmes atrás, cerca de la cámara.</li>
-      <li>La primera vez el iPhone te pide permiso para usar tu ubicación y mandar mensajes: tocá <strong>Permitir siempre</strong>.</li>
-      <li>Probalo también con la pantalla apagada.</li>
-    </ol>
-
-    <div class="aviso">El SMS de este atajo lleva tu ubicación <strong>del momento</strong>, no se actualiza sola. Si después podés, abrí Señal S.O.S y activá la alerta para que te vean en vivo.</div>
-
     <details>
       <summary>¿Preferís armar el atajo a mano?</summary>
       <ol>
         <li>Abrí <strong>Atajos</strong> y tocá <strong>+</strong>. Arriba, ponele de nombre <strong>Señal SOS</strong>.</li>
         <li>Agregá la acción <strong>"Obtener ubicación actual"</strong>.</li>
-        <li>Agregá la acción <strong>"Enviar mensaje"</strong>. En el mensaje escribí <code>Señal S.O.S — Estoy en peligro. Mi ubicación: https://manuiglesias1121.github.io/senal-sos/u.html?lat=</code> y, pegado, agregá la variable <strong>Ubicación actual</strong>; tocala y elegí <strong>Latitud</strong>. Después escribí <code>&amp;lng=</code> y agregá de nuevo <strong>Ubicación actual</strong> eligiendo <strong>Longitud</strong>. Todo pegado, sin espacios.</li>
+        <li>Agregá la acción <strong>"Obtener URL de Mapas"</strong> (si te deja elegir la app de mapas, elegí <strong>Google Maps</strong>).</li>
+        <li>Agregá la acción <strong>"Enviar mensaje"</strong>. En el mensaje escribí <code>Señal S.O.S — Estoy en peligro. Mi ubicación: </code> y después tocá, arriba del teclado, la variable <strong>URL de Mapas</strong>.</li>
         <li>En <strong>Destinatarios</strong> elegí tus contactos de confianza.</li>
-        <li>Tocá la flechita de "Enviar mensaje" y <strong>apagá "Mostrar al ejecutar"</strong>: así sale solo, sin tocar Enviar.</li>
+        <li>Tocá la flechita de "Enviar mensaje" y <strong>apagá "Mostrar hoja de redacción"</strong>: así sale solo, sin tocar Enviar.</li>
         <li>Agregá la acción <strong>"Abrir app"</strong> y elegí <strong>Señal S.O.S</strong>.</li>
-        <li>Tocá <strong>Listo</strong> y seguí con el Paso B.</li>
+        <li>Tocá <strong>Listo</strong>.</li>
       </ol>
     </details>
   </div>
 
   <div class="caja">
-    <h2>3. Con la Emergencia SOS del iPhone</h2>
-    <p>Es una función del propio iPhone: apretás <strong>5 veces rápido el botón lateral</strong> y el iPhone llama al 911 y, al terminar, les manda solo un SMS con tu ubicación a tus contactos de emergencia.</p>
+    <h2>2. Elegí cómo activarlo</h2>
+    <p><strong>Con 3 golpecitos atrás</strong> (iPhone 8 o más nuevo):</p>
     <ol>
-      <li>Abrí <span class="ruta">Ajustes → Emergencia SOS</span> y activá la opción de llamar con <strong>5 pulsaciones</strong>.</li>
-      <li>Abrí la app <strong>Salud</strong> → tocá tu foto arriba a la derecha → <span class="ruta">Ficha médica → Editar</span>.</li>
-      <li>Bajá hasta <strong>Contactos de emergencia</strong> y agregá a tus contactos de confianza. Tocá <strong>OK</strong>.</li>
+      <li>Abrí <span class="ruta">Ajustes → Accesibilidad → Tocar</span>.</li>
+      <li>Deslizá hasta abajo de todo y tocá <span class="ruta">Tocar atrás</span>.</li>
+      <li>Tocá <span class="ruta">Triple toque</span> y elegí <strong>Señal SOS</strong> (está en la sección Atajos).</li>
     </ol>
-    <div class="aviso">Esta función llama de verdad al 911. No la pruebes completa: si la activás sin querer, cortá antes de que termine la cuenta regresiva.</div>
+    <p><strong>Otras formas</strong> (sirven en cualquier iPhone, también en los más viejos):</p>
+    <ul>
+      <li><strong>Con la voz:</strong> decí <em>"Oye Siri, Señal SOS"</em>.</li>
+      <li><strong>Botón de Acción</strong> (iPhone 15 Pro y más nuevos): <span class="ruta">Ajustes → Botón de Acción → Atajo → Señal SOS</span>. Se activa manteniéndolo apretado.</li>
+      <li><strong>Ícono en la pantalla de inicio:</strong> en Atajos, mantené apretado "Señal SOS" → <span class="ruta">Compartir → Agregar a pantalla de inicio</span>.</li>
+    </ul>
+  </div>
+
+  <div class="caja">
+    <h2>3. Probalo</h2>
+    <ol>
+      <li>Avisales a tus contactos que les va a llegar una prueba.</li>
+      <li>Con el iPhone desbloqueado, dale 3 golpecitos firmes atrás, cerca de la cámara.</li>
+      <li>La primera vez el iPhone te pide permiso para usar tu ubicación y mandar mensajes: tocá <strong>Permitir siempre</strong>.</li>
+      <li>Fijate que a tus contactos les llegue el SMS y que el link abra el mapa en el lugar correcto.</li>
+      <li>Probalo también con la pantalla apagada.</li>
+    </ol>
+    <div class="aviso">El SMS del atajo lleva tu ubicación <strong>del momento</strong>, no se actualiza sola. Si después podés, abrí Señal S.O.S y activá la alerta para que te vean en vivo.</div>
+  </div>
+
+  <div class="caja">
+    <h2>Con la app abierta</h2>
+    <p>Mantené apretado el botón rojo 2 segundos. Se abre Mensajes con el aviso y el <strong>link de tu ubicación en vivo</strong> para cada contacto: tocá Enviar. Tus contactos te ven moverte en el mapa.</p>
   </div>
 
   <h2>Importante</h2>
-  <p>Señal S.O.S no reemplaza a los servicios de emergencia. Si podés, llamá al 911. Los nombres de los menús pueden cambiar un poco según la versión de iOS.</p>
+  <p>Señal S.O.S avisa a tus contactos de confianza; no llama a la policía. Si podés, llamá al 911. Los nombres de los menús pueden cambiar un poco según la versión de iOS.</p>
   <p>¿Dudas? Escribinos a <a href="mailto:senal.sos.app@gmail.com">senal.sos.app@gmail.com</a>.</p>
 </main>
 </body>
